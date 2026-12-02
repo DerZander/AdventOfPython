@@ -8,14 +8,13 @@ from bs4 import BeautifulSoup
 
 
 class AdventOfCoder:
-    def __init__(self, is_work=False):
+    def __init__(self):
         """
         Initializes the AdventOfCoder class.
 
         :param is_work: Boolean flag to determine which session cookie to use.
         """
         load_dotenv()
-        self.is_work = is_work
         self.current_path = os.getcwd()
         self.session = requests.Session()
         self.setup()
@@ -55,10 +54,8 @@ class AdventOfCoder:
         """
         Sets up the session with the appropriate session cookie.
         """
-        if self.is_work:
-            self.session.cookies.set("session", os.getenv('SESSION_COOKIE'))
-        else:
-            self.session.cookies.set("session", os.getenv('SESSION_COOKIE_PRIVATE'))
+        self.session.cookies.set("session", os.getenv('SESSION_COOKIE'))
+
 
     def get_input_data(self, year, day):
         """
